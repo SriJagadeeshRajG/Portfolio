@@ -103,6 +103,8 @@
     0 32px 70px -28px color-mix(in oklab, var(--primary) 22%, oklch(0 0 0 / 85%));
   --glow-amber: 0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent),
     0 12px 40px -14px color-mix(in oklab, var(--primary) 45%, transparent);
+  --glow-amber-strong: 0 0 0 1px color-mix(in oklab, var(--primary) 48%, transparent),
+    0 18px 50px -14px color-mix(in oklab, var(--primary) 62%, transparent);
 
   --ease-arc: cubic-bezier(0.22, 1, 0.36, 1);
 }
