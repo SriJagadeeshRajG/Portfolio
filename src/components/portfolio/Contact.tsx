@@ -2,10 +2,12 @@ import { useState, type FormEvent } from "react";
 import { FiGithub, FiLinkedin, FiMail, FiMapPin, FiSend } from "react-icons/fi";
 import { Reveal, SectionHeading } from "./Reveal";
 
+const EMAIL = "srijagadeeshraj@example.com";
+
 const SOCIALS = [
-  { icon: FiGithub, label: "GitHub", href: "https://github.com/" },
-  { icon: FiLinkedin, label: "LinkedIn", href: "https://linkedin.com/" },
-  { icon: FiMail, label: "Email", href: "mailto:srijagadeeshraj@example.com" },
+  { icon: FiGithub, label: "GitHub", hint: "Code and commits", href: "https://github.com/" },
+  { icon: FiLinkedin, label: "LinkedIn", hint: "Let's connect", href: "https://linkedin.com/" },
+  { icon: FiMail, label: "Email", hint: EMAIL, href: `mailto:${EMAIL}` },
 ];
 
 export function Contact() {
@@ -16,7 +18,7 @@ export function Contact() {
     const data = new FormData(e.currentTarget);
     const subject = encodeURIComponent(`Portfolio enquiry from ${data.get("name")}`);
     const body = encodeURIComponent(`${data.get("message")}\n\nReply to: ${data.get("email")}`);
-    window.location.href = `mailto:srijagadeeshraj@example.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
     setSent(true);
   }
 
@@ -25,17 +27,21 @@ export function Contact() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Contact"
-          title="Let's talk about an opportunity."
-          description="Open to internships, full-time placements and collaborative side projects."
+          title="I read every message."
+          description="Whether it's an internship, a placement conversation, or a project you want a second pair of hands on — say hello and I'll reply within a day."
         />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_1.15fr]">
           <Reveal>
-            <div className="panel bracket flex h-full flex-col justify-between p-7">
+            <div className="panel panel-interactive bracket flex h-full flex-col justify-between p-7">
               <div>
                 <h3 className="text-xl font-semibold">Sri Jagadeesh Raj G</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
                   Integrated M.Tech Software Engineering · VIT-AP University
+                </p>
+                <p className="mt-5 text-sm leading-relaxed text-pretty text-muted-foreground">
+                  Currently interviewing for internships and full-time placements. Happy to walk
+                  through any project on this page line by line.
                 </p>
                 <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
                   <FiMapPin className="text-primary" aria-hidden="true" />
@@ -50,13 +56,20 @@ export function Contact() {
                       href={s.href}
                       target={s.href.startsWith("mailto") ? undefined : "_blank"}
                       rel="noreferrer"
-                      className="group flex items-center justify-between rounded-xl border border-border bg-background/40 px-4 py-3 text-sm transition-colors duration-300 hover:border-primary/40 hover:bg-surface-raised"
+                      className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-background/40 px-4 py-3 text-sm transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary/45 hover:bg-surface-raised hover:shadow-[0_14px_34px_-24px_color-mix(in_oklab,var(--primary)_70%,transparent)]"
                     >
                       <span className="flex items-center gap-3">
-                        <s.icon className="text-primary" aria-hidden="true" />
-                        {s.label}
+                        <span className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-surface text-primary transition-colors duration-300 group-hover:border-primary/40">
+                          <s.icon aria-hidden="true" />
+                        </span>
+                        <span>
+                          <span className="block font-medium">{s.label}</span>
+                          <span className="block truncate text-xs text-muted-foreground">
+                            {s.hint}
+                          </span>
+                        </span>
                       </span>
-                      <span className="text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5">
+                      <span className="text-muted-foreground transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary">
                         →
                       </span>
                     </a>
@@ -70,19 +83,25 @@ export function Contact() {
             <form onSubmit={handleSubmit} className="panel p-7">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="grid gap-2">
-                  <label htmlFor="name" className="text-xs tracking-wide text-muted-foreground uppercase">
+                  <label
+                    htmlFor="name"
+                    className="text-xs tracking-wide text-muted-foreground uppercase"
+                  >
                     Name
                   </label>
                   <input
                     id="name"
                     name="name"
                     required
-                    className="rounded-xl border border-input bg-background/50 px-4 py-3 text-sm transition-colors duration-300 outline-none focus:border-primary/60"
+                    className="field px-4 py-3 text-sm"
                     placeholder="Your name"
                   />
                 </div>
                 <div className="grid gap-2">
-                  <label htmlFor="email" className="text-xs tracking-wide text-muted-foreground uppercase">
+                  <label
+                    htmlFor="email"
+                    className="text-xs tracking-wide text-muted-foreground uppercase"
+                  >
                     Email
                   </label>
                   <input
@@ -90,14 +109,17 @@ export function Contact() {
                     name="email"
                     type="email"
                     required
-                    className="rounded-xl border border-input bg-background/50 px-4 py-3 text-sm transition-colors duration-300 outline-none focus:border-primary/60"
+                    className="field px-4 py-3 text-sm"
                     placeholder="you@company.com"
                   />
                 </div>
               </div>
 
               <div className="mt-5 grid gap-2">
-                <label htmlFor="message" className="text-xs tracking-wide text-muted-foreground uppercase">
+                <label
+                  htmlFor="message"
+                  className="text-xs tracking-wide text-muted-foreground uppercase"
+                >
                   Message
                 </label>
                 <textarea
@@ -105,16 +127,19 @@ export function Contact() {
                   name="message"
                   rows={6}
                   required
-                  className="resize-none rounded-xl border border-input bg-background/50 px-4 py-3 text-sm transition-colors duration-300 outline-none focus:border-primary/60"
+                  className="field resize-none px-4 py-3 text-sm"
                   placeholder="Tell me about the role or project…"
                 />
               </div>
 
               <button
                 type="submit"
-                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--glow-amber)] transition-transform duration-300 hover:-translate-y-0.5"
+                className="btn-primary group mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
               >
-                <FiSend aria-hidden="true" />
+                <FiSend
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
                 Send message
               </button>
 
