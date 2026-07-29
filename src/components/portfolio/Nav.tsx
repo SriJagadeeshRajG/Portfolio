@@ -37,7 +37,7 @@ export function Nav() {
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <nav
         aria-label="Primary"
-        className="w-full max-w-4xl rounded-2xl border border-border bg-surface/70 shadow-panel backdrop-blur-xl"
+        className="w-full max-w-4xl rounded-2xl border border-border bg-surface/70 shadow-[var(--shadow-panel)] backdrop-blur-xl"
       >
         <div className="flex items-center justify-between gap-4 px-4 py-2.5">
           <a href="#home" className="flex items-center gap-2.5" aria-label="Home">
