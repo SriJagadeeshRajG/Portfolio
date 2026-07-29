@@ -38,7 +38,7 @@ const PROJECTS = [
 function ShotPlaceholder({ label }: { label: string }) {
   return (
     <div className="shot-frame relative flex h-48 flex-col overflow-hidden border-b border-border">
-      <div className="flex items-center gap-2 border-b border-border/70 bg-background/40 px-3 py-2">
+      <div className="flex items-center gap-2 border-b border-border/70 bg-background/40 py-2 pr-28 pl-3">
         <span className="h-2 w-2 rounded-full bg-foreground/20" />
         <span className="h-2 w-2 rounded-full bg-foreground/20" />
         <span className="h-2 w-2 rounded-full bg-primary/60" />
