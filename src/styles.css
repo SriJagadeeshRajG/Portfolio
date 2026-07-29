@@ -152,6 +152,33 @@
     mask-image: radial-gradient(120% 80% at 50% 0%, black 10%, transparent 75%);
   }
 
+  /* Near-invisible amber light sweep, one slow pass every 18s */
+  .light-sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent 38%,
+      color-mix(in oklab, var(--primary) 7%, transparent) 50%,
+      transparent 62%
+    );
+    transform: translate3d(-60%, 0, 0);
+    animation: sweep 18s var(--ease-arc) infinite;
+    will-change: transform;
+  }
+
+  @keyframes sweep {
+    0%,
+    72% {
+      transform: translate3d(-60%, 0, 0);
+    }
+    100% {
+      transform: translate3d(60%, 0, 0);
+    }
+  }
+
   .panel {
     background-image: var(--gradient-panel);
     border: 1px solid var(--color-border);
@@ -160,9 +187,9 @@
     position: relative;
     overflow: hidden;
     transition:
-      transform 0.45s var(--ease-arc),
-      border-color 0.45s var(--ease-arc),
-      box-shadow 0.45s var(--ease-arc);
+      transform 0.5s var(--ease-arc),
+      border-color 0.5s var(--ease-arc),
+      box-shadow 0.5s var(--ease-arc);
   }
 
   /* Game-UI inspired top hairline that ignites on hover */
@@ -174,12 +201,12 @@
     height: 1px;
     background: var(--gradient-hairline);
     opacity: 0;
-    transition: opacity 0.45s var(--ease-arc);
+    transition: opacity 0.5s var(--ease-arc);
   }
 
   .panel-interactive:hover {
-    transform: translateY(-6px);
-    border-color: color-mix(in oklab, var(--primary) 32%, transparent);
+    transform: translateY(-6px) scale(1.008);
+    border-color: color-mix(in oklab, var(--primary) 34%, transparent);
     box-shadow: var(--shadow-lift);
   }
 
@@ -241,12 +268,105 @@
     background-clip: text;
     color: transparent;
   }
+
+  /* Buttons: elevation + amber glow on hover, crisp press */
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    box-shadow: var(--glow-amber);
+    transition:
+      transform 0.35s var(--ease-arc),
+      box-shadow 0.35s var(--ease-arc),
+      filter 0.35s var(--ease-arc);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glow-amber-strong);
+    filter: brightness(1.04);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0) scale(0.985);
+    transition-duration: 0.09s;
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--color-border-strong);
+    transition:
+      transform 0.35s var(--ease-arc),
+      border-color 0.35s var(--ease-arc),
+      background-color 0.35s var(--ease-arc),
+      box-shadow 0.35s var(--ease-arc);
+  }
+
+  .btn-ghost:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    background-color: var(--color-surface-raised);
+    box-shadow: 0 14px 34px -22px color-mix(in oklab, var(--primary) 60%, transparent);
+  }
+
+  .btn-ghost:active {
+    transform: translateY(0) scale(0.985);
+    transition-duration: 0.09s;
+  }
+
+  /* Elegant skill level indicator — three notches, no percentages */
+  .notch {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--foreground) 16%, transparent);
+    transition: background-color 0.4s var(--ease-arc);
+  }
+
+  .notch-on {
+    background: color-mix(in oklab, var(--primary) 85%, transparent);
+  }
+
+  .field {
+    border: 1px solid var(--color-input);
+    background: color-mix(in oklab, var(--background) 55%, transparent);
+    border-radius: var(--radius-xl);
+    transition:
+      border-color 0.35s var(--ease-arc),
+      box-shadow 0.35s var(--ease-arc),
+      background-color 0.35s var(--ease-arc);
+  }
+
+  .field:hover {
+    border-color: color-mix(in oklab, var(--primary) 24%, transparent);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: color-mix(in oklab, var(--primary) 60%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 16%, transparent);
+    background: color-mix(in oklab, var(--background) 75%, transparent);
+  }
+
+  /* Screenshot-ready project frame with browser chrome */
+  .shot-frame {
+    background-image:
+      linear-gradient(to right, oklch(1 0 0 / 3%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(1 0 0 / 3%) 1px, transparent 1px),
+      var(--gradient-panel);
+    background-size:
+      28px 28px,
+      28px 28px,
+      auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
+
