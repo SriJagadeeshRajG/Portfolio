@@ -1,15 +1,11 @@
-import { FiExternalLink, FiGithub } from "react-icons/fi";
-import { Reveal, SectionHeading } from "./Reveal";
-import expenseImg from "@/assets/project-expense.jpg";
-import weatherImg from "@/assets/project-weather.jpg";
-import futureImg from "@/assets/project-future.jpg";
+import { FiExternalLink, FiGithub, FiImage } from "react-icons/fi";
+import { RevealItem, SectionHeading, Stagger } from "./Reveal";
 
 const PROJECTS = [
   {
     title: "Expense Tracker",
     status: "Shipped",
-    image: expenseImg,
-    alt: "Dark expense tracker dashboard with amber spending charts",
+    shotLabel: "expense-tracker — dashboard.png",
     description:
       "A personal finance tracker with category budgets, monthly summaries and a chart view that makes overspending obvious at a glance.",
     stack: ["React", "Node.js", "Express", "MongoDB", "Chart.js"],
@@ -19,8 +15,7 @@ const PROJECTS = [
   {
     title: "Weather Dashboard",
     status: "Shipped",
-    image: weatherImg,
-    alt: "Dark weather dashboard with forecast cards and trend graphs",
+    shotLabel: "weather-dashboard — forecast.png",
     description:
       "A responsive forecast dashboard consuming a live weather API, with saved locations, hourly trends and graceful loading and error states.",
     stack: ["React", "Vite", "REST API", "Tailwind CSS"],
@@ -30,8 +25,7 @@ const PROJECTS = [
   {
     title: "Next Build",
     status: "In progress",
-    image: futureImg,
-    alt: "Amber wireframe blueprint grid representing an upcoming project",
+    shotLabel: "next-build — coming soon.png",
     description:
       "A full stack collaboration tool in the planning stage — authentication, role-based access and real-time updates are the learning goals.",
     stack: ["React", "TypeScript", "PostgreSQL", "Auth"],
@@ -39,6 +33,32 @@ const PROJECTS = [
     demo: null,
   },
 ];
+
+/** Screenshot-ready frame: drop a real 16:10 capture in place of this block. */
+function ShotPlaceholder({ label }: { label: string }) {
+  return (
+    <div className="shot-frame relative flex h-48 flex-col overflow-hidden border-b border-border">
+      <div className="flex items-center gap-2 border-b border-border/70 bg-background/40 px-3 py-2">
+        <span className="h-2 w-2 rounded-full bg-foreground/20" />
+        <span className="h-2 w-2 rounded-full bg-foreground/20" />
+        <span className="h-2 w-2 rounded-full bg-primary/60" />
+        <span className="ml-2 truncate font-mono text-[0.6rem] text-muted-foreground">{label}</span>
+      </div>
+      <div className="flex flex-1 flex-col items-center justify-center gap-2 text-muted-foreground">
+        <FiImage size={20} className="text-primary/70" aria-hidden="true" />
+        <p className="font-mono text-[0.62rem] tracking-[0.18em] uppercase">Screenshot slot</p>
+      </div>
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          background:
+            "radial-gradient(120% 80% at 50% 100%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%)",
+        }}
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
 
 export function Projects() {
   return (
@@ -50,27 +70,22 @@ export function Projects() {
           description="Each one taught me something I couldn't learn from a tutorial."
         />
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {PROJECTS.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.08}>
-              <article className="panel panel-interactive flex h-full flex-col">
-                <div className="relative overflow-hidden">
-                  <img
-                    src={p.image}
-                    alt={p.alt}
-                    width={1200}
-                    height={800}
-                    loading="lazy"
-                    className="h-48 w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.04]"
-                  />
-                  <span className="absolute top-3 left-3 rounded-lg border border-border-strong bg-background/75 px-2.5 py-1 font-mono text-[0.6rem] tracking-[0.16em] text-primary uppercase backdrop-blur">
+        <Stagger className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3" step={0.08}>
+          {PROJECTS.map((p) => (
+            <RevealItem key={p.title} className="h-full">
+              <article className="panel panel-interactive group flex h-full flex-col">
+                <div className="relative">
+                  <ShotPlaceholder label={p.shotLabel} />
+                  <span className="absolute top-3 right-3 rounded-lg border border-border-strong bg-background/75 px-2.5 py-1 font-mono text-[0.6rem] tracking-[0.16em] text-primary uppercase backdrop-blur">
                     {p.status}
                   </span>
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-lg font-semibold">{p.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  <h3 className="text-lg font-semibold transition-colors duration-300 group-hover:text-primary">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-pretty text-muted-foreground">
                     {p.description}
                   </p>
 
@@ -78,7 +93,7 @@ export function Projects() {
                     {p.stack.map((t) => (
                       <li
                         key={t}
-                        className="rounded-md border border-border bg-background/40 px-2 py-1 font-mono text-[0.65rem] text-muted-foreground"
+                        className="rounded-md border border-border bg-background/40 px-2 py-1 font-mono text-[0.65rem] text-muted-foreground transition-colors duration-300 hover:border-primary/40 hover:text-foreground"
                       >
                         {t}
                       </li>
@@ -90,7 +105,7 @@ export function Projects() {
                       href={p.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-border-strong px-3 py-2 text-xs font-semibold transition-colors duration-300 hover:border-primary/45 hover:bg-surface-raised"
+                      className="btn-ghost inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold"
                     >
                       <FiGithub aria-hidden="true" /> GitHub
                     </a>
@@ -99,7 +114,7 @@ export function Projects() {
                         href={p.demo}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5"
+                        className="btn-primary inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold"
                       >
                         <FiExternalLink aria-hidden="true" /> Live Demo
                       </a>
@@ -111,9 +126,9 @@ export function Projects() {
                   </div>
                 </div>
               </article>
-            </Reveal>
+            </RevealItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );
