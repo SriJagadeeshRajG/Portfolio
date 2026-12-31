@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
-@source "../src";
-@import "tw-animate-css";
+@source "./routes";
+@source "./components/portfolio";
+/* Add `@source "./components/ui";` and `@import "tw-animate-css";` if you start using shadcn/ui components. */
 
 @custom-variant dark (&:is(.dark *));
 
@@ -168,7 +169,6 @@
     );
     transform: translate3d(-60%, 0, 0);
     animation: sweep 18s var(--ease-arc) infinite;
-    will-change: transform;
   }
 
   @keyframes sweep {
