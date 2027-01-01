@@ -1,4 +1,4 @@
-import { m, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -15,15 +15,16 @@ export function Reveal({
   const reduced = useReducedMotion();
 
   return (
-    <m.div
+    <motion.div
       className={className}
       initial={reduced ? { opacity: 0 } : { opacity: 0, y: 22 }}
       whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: reduced ? 0.3 : 0.72, delay: reduced ? 0 : delay, ease: EASE }}
+      style={{ willChange: "transform, opacity" }}
     >
       {children}
-    </m.div>
+    </motion.div>
   );
 }
 
@@ -42,7 +43,7 @@ export function Stagger({
   const reduced = useReducedMotion();
 
   return (
-    <m.div
+    <motion.div
       className={className}
       initial="hidden"
       whileInView="show"
@@ -58,15 +59,21 @@ export function Stagger({
       }}
     >
       {children}
-    </m.div>
+    </motion.div>
   );
 }
 
-export function RevealItem({ children, className }: { children: ReactNode; className?: string }) {
+export function RevealItem({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   const reduced = useReducedMotion();
 
   return (
-    <m.div
+    <motion.div
       className={className}
       variants={{
         hidden: reduced ? { opacity: 0 } : { opacity: 0, y: 20 },
@@ -78,7 +85,7 @@ export function RevealItem({ children, className }: { children: ReactNode; class
       }}
     >
       {children}
-    </m.div>
+    </motion.div>
   );
 }
 

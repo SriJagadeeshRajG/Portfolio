@@ -85,7 +85,7 @@ export function Certifications() {
                   <a
                     href={c.credential}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noreferrer"
                     className="link-underline mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-foreground"
                   >
                     View credential

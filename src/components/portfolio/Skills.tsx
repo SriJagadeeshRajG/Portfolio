@@ -72,13 +72,13 @@ const GROUPS: {
   },
 ];
 
-function Notches({ level, decorative = false }: { level: Level; decorative?: boolean }) {
+function Notches({ level }: { level: Level }) {
   return (
     <span
       className="flex items-center gap-1"
-      {...(decorative
-        ? { "aria-hidden": true }
-        : { role: "img", "aria-label": LEVEL_LABEL[level], title: LEVEL_LABEL[level] })}
+      role="img"
+      aria-label={LEVEL_LABEL[level]}
+      title={LEVEL_LABEL[level]}
     >
       {[1, 2, 3].map((n) => (
         <span key={n} className={`notch ${n <= level ? "notch-on" : ""}`} />
@@ -127,7 +127,7 @@ export function Skills() {
         <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
           {([1, 2, 3] as Level[]).map((l) => (
             <span key={l} className="inline-flex items-center gap-2">
-              <Notches level={l} decorative />
+              <Notches level={l} />
               {LEVEL_LABEL[l]}
             </span>
           ))}

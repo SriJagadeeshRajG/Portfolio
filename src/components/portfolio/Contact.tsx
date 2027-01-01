@@ -16,13 +16,8 @@ export function Contact() {
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-    if (!name || !email || !message) return;
-
-    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
-    const body = encodeURIComponent(`${message}\n\nReply to: ${email}`);
+    const subject = encodeURIComponent(`Portfolio enquiry from ${data.get("name")}`);
+    const body = encodeURIComponent(`${data.get("message")}\n\nReply to: ${data.get("email")}`);
     window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
     setSent(true);
   }
@@ -60,7 +55,7 @@ export function Contact() {
                     <a
                       href={s.href}
                       target={s.href.startsWith("mailto") ? undefined : "_blank"}
-                      rel={s.href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+                      rel="noreferrer"
                       className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-background/40 px-4 py-3 text-sm transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-primary/45 hover:bg-surface-raised hover:shadow-[0_14px_34px_-24px_color-mix(in_oklab,var(--primary)_70%,transparent)]"
                     >
                       <span className="flex items-center gap-3">
@@ -97,7 +92,6 @@ export function Contact() {
                   <input
                     id="name"
                     name="name"
-                    autoComplete="name"
                     required
                     className="field px-4 py-3 text-sm"
                     placeholder="Your name"
@@ -114,7 +108,6 @@ export function Contact() {
                     id="email"
                     name="email"
                     type="email"
-                    autoComplete="email"
                     required
                     className="field px-4 py-3 text-sm"
                     placeholder="you@company.com"
@@ -160,10 +153,7 @@ export function Contact() {
         </div>
 
         <footer className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 text-xs text-muted-foreground sm:flex-row">
-          <p>
-            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Sri Jagadeesh Raj G.
-            Designed and built from scratch.
-          </p>
+          <p>© {new Date().getFullYear()} Sri Jagadeesh Raj G. Designed and built from scratch.</p>
           <a href="#home" className="link-underline">
             Back to top
           </a>

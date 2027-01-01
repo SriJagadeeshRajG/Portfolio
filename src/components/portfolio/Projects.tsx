@@ -104,7 +104,7 @@ export function Projects() {
                     <a
                       href={p.github}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="noreferrer"
                       className="btn-ghost inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold"
                     >
                       <FiGithub aria-hidden="true" /> GitHub
@@ -113,7 +113,7 @@ export function Projects() {
                       <a
                         href={p.demo}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noreferrer"
                         className="btn-primary inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold"
                       >
                         <FiExternalLink aria-hidden="true" /> Live Demo
